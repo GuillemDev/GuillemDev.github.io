@@ -154,29 +154,60 @@
     return;
   }
 
-  const engineSelect = document.getElementById("filter-engine");
-  const roleSelect = document.getElementById("filter-role");
+  // Multi-select chip filters
+  const engineGroup = document.getElementById("filter-engine");
+  const roleGroup = document.getElementById("filter-role");
   const countEl = document.getElementById("filter-count");
   const resetBtn = document.getElementById("filter-reset");
 
-  if (engineSelect) {
-    const engines = [...new Set(sortedProjects.map(p => p.engine).filter(Boolean))];
-    engines.forEach(eng => {
-      const opt = document.createElement("option");
-      opt.value = eng;
-      opt.textContent = eng;
-      engineSelect.appendChild(opt);
+  const selectedEngines = new Set();
+  const selectedRoles = new Set();
+
+  function buildChipGroup(container, options, selectedSet) {
+    if (!container) return;
+    container.innerHTML =
+      `<button type="button" class="filter-chip" data-value="all" aria-pressed="true">All</button>` +
+      options.map(opt => `<button type="button" class="filter-chip" data-value="${esc(opt)}" aria-pressed="false">${esc(opt)}</button>`).join("");
+
+    container.addEventListener("click", e => {
+      const btn = e.target.closest(".filter-chip");
+      if (!btn) return;
+      const val = btn.dataset.value;
+
+      if (val === "all") {
+        selectedSet.clear();
+      } else if (selectedSet.has(val)) {
+        selectedSet.delete(val);
+      } else {
+        selectedSet.add(val);
+      }
+
+      syncChipStates(container, selectedSet);
+      applyFilters();
     });
   }
 
+  function syncChipStates(container, selectedSet) {
+    if (!container) return;
+    const isAll = selectedSet.size === 0;
+    container.querySelectorAll(".filter-chip").forEach(btn => {
+      const val = btn.dataset.value;
+      btn.setAttribute("aria-pressed", val === "all" ? String(isAll) : String(selectedSet.has(val)));
+    });
+  }
+
+  const engines = [...new Set(sortedProjects.map(p => p.engine).filter(Boolean))];
+  const roles = [...new Set(sortedProjects.flatMap(p => Array.isArray(p.roles) ? p.roles : []).filter(Boolean))];
+
+  buildChipGroup(engineGroup, engines, selectedEngines);
+  buildChipGroup(roleGroup, roles, selectedRoles);
+
   function applyFilters() {
-    const selectedEngine = engineSelect ? engineSelect.value : "all";
-    const selectedRole = roleSelect ? roleSelect.value : "all";
-    const isFiltered = selectedEngine !== "all" || selectedRole !== "all";
+    const isFiltered = selectedEngines.size > 0 || selectedRoles.size > 0;
 
     const filtered = sortedProjects.filter(p => {
-      const matchEngine = selectedEngine === "all" || p.engine === selectedEngine;
-      const matchRole = selectedRole === "all" || (Array.isArray(p.roles) && p.roles.includes(selectedRole));
+      const matchEngine = selectedEngines.size === 0 || selectedEngines.has(p.engine);
+      const matchRole = selectedRoles.size === 0 || (Array.isArray(p.roles) && [...selectedRoles].some(r => p.roles.includes(r)));
       return matchEngine && matchRole;
     });
 
@@ -189,14 +220,15 @@
     renderModules(root, filtered);
   }
 
-  if (engineSelect) engineSelect.addEventListener("change", applyFilters);
-  if (roleSelect) roleSelect.addEventListener("change", applyFilters);
   if (resetBtn) {
     resetBtn.addEventListener("click", () => {
-      if (engineSelect) engineSelect.value = "all";
-      if (roleSelect) roleSelect.value = "all";
+      selectedEngines.clear();
+      selectedRoles.clear();
+      syncChipStates(engineGroup, selectedEngines);
+      syncChipStates(roleGroup, selectedRoles);
       applyFilters();
     });
   }
+
   applyFilters();
 })();

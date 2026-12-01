@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Projects · Portfolio</title>
-<meta name="description" content="Game developer portfolio: programming, design and cinematics.">
+<title>Projects · Guillem Martínez Aparicio</title>
+<meta name="description" content="All game development projects by Guillem Martínez Aparicio, filterable by engine and role.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Newsreader:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
@@ -12,34 +12,29 @@
 <body>
 <header id="nav"></header>
 <main>
-  <div class="page-head wrap">
+  <section class="page-head wrap">
     <h1>Projects</h1>
-    <p>Explore my work filtered by engine and role discipline.</p>
-    <div class="filters" role="region" aria-label="Filter projects">
-      <label class="filter-group">
-        <span>Engine</span>
-        <select id="filter-engine">
-          <option value="all">All Engines</option>
-        </select>
-      </label>
-      <label class="filter-group">
-        <span>Role Field</span>
-        <select id="filter-role">
-          <option value="all">All Roles</option>
-          <option value="Art">Art</option>
-          <option value="Design">Design</option>
-          <option value="Programming">Programming</option>
-          <option value="Narrative">Narrative</option>
-          <option value="Direction & Production">Direction &amp; Production</option>
-        </select>
-      </label>
+    <p>Select one or more engines and roles to filter the archive.</p>
+
+    <div class="filters" aria-label="Filter projects">
+      <div class="filter-group">
+        <span id="label-engine">Engine</span>
+        <div id="filter-engine" class="filter-chips" role="group" aria-labelledby="label-engine"></div>
+      </div>
+
+      <div class="filter-group">
+        <span id="label-role">Role</span>
+        <div id="filter-role" class="filter-chips" role="group" aria-labelledby="label-role"></div>
+      </div>
+
       <div class="filter-status">
-        <span id="filter-count" class="filter-count" aria-live="polite"></span>
-        <button type="button" id="filter-reset" class="filter-reset" hidden>Reset filters</button>
+        <span id="filter-count" class="filter-count"></span>
+        <button id="filter-reset" class="filter-reset" type="button" hidden>Clear filters</button>
       </div>
     </div>
-  </div>
-  <div id="modules" data-list="all"></div>
+  </section>
+
+  <section id="modules" aria-label="Project list"></section>
 </main>
 <footer id="footer"></footer>
 <script src="js/projects.js"></script>
