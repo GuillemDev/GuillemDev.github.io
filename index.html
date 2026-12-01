@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Portfolio</title>
-<meta name="description" content="Game developer portfolio: programming, design and cinematics.">
+<title>Guillem Martínez Aparicio · Portfolio</title>
+<meta name="description" content="Gameplay & Camera Programmer, Cinematic & Technical Designer, and Technical Artist.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Newsreader:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
@@ -13,19 +13,32 @@
 <header id="nav"></header>
 <main>
   <section class="hero">
+    <div id="hero-media" class="hero-media" aria-hidden="true"></div>
     <div class="wrap">
       <h1 data-site="name">Guillem Martínez Aparicio</h1>
       <p class="tag" data-site="tagline"></p>
+      <p class="hero-status" data-site="status"></p>
+      <div id="hero-links" class="hero-links"></div>
     </div>
   </section>
-  <nav class="doors" aria-label="Sections">
-    <a href="top-projects.html"><strong>Top 3 Projects</strong><span></span></a>
-    <a href="unity.html"><strong>Unity Projects</strong><span></span></a>
-    <a href="unreal.html"><strong>Unreal Engine Projects</strong><span></span></a>
-    <a href="godot.html"><strong>Godot Projects</strong><span></span></a>
-    <a href="custom.html"><strong>Custom Engine Projects</strong><span></span></a>
-  </nav>
-  <section class="about wrap"><p data-site="about"></p></section>
+
+  <section class="about-band" aria-label="About">
+    <div class="wrap about-grid">
+      <blockquote class="about-quote" data-site="aboutQuote"></blockquote>
+      <div class="about-body" data-site="about"></div>
+    </div>
+  </section>
+
+  <section class="featured-section" aria-labelledby="featured-heading">
+    <div class="page-head wrap">
+      <h2 id="featured-heading">Top 3 Projects</h2>
+      <p>The projects I'm proudest of.</p>
+    </div>
+    <div id="modules" data-list="top3"></div>
+    <div class="wrap section-cta">
+      <a class="btn-link btn-primary" href="projects.html"><span>Explore All Projects &amp; Filter by Role &rarr;</span></a>
+    </div>
+  </section>
 </main>
 <footer id="footer"></footer>
 <script src="js/projects.js"></script>
